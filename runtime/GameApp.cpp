@@ -267,7 +267,7 @@ Engine::Utils::VoidResult GameApp::loadScene() {
   std::filesystem::path scenePath = settings.getDefaultScenePath();
 
   if (!std::filesystem::exists(scenePath)) {
-    auto fallback = settings.getAssetRootPath() / "scenes/default.scene";
+    auto fallback = settings.getAssetRootPath() / "scenes/default.ugd";
     if (std::filesystem::exists(fallback)) {
       scenePath = fallback;
     }

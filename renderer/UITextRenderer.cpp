@@ -205,7 +205,7 @@ namespace Renderer
         if (!file.is_open())
         {
             return std::unexpected(Utils::make_error(
-                Utils::ErrorType::FileI0,
+                Utils::ErrorType::FileIO,
                 std::format("Font file not found: {}", fontPath)));
         }
 

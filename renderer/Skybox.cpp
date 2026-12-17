@@ -110,7 +110,7 @@ namespace Renderer
 		TexMetadata metadara{};
 		ScratchImage image;
 		CHECK_HR(LoadFromDDSFile(filepath.c_str(), DDS_FLAGS_NONE, &metadara, image),
-			Utils::ErrorType::FileI0, "Failed to load cube texture from file");
+			Utils::ErrorType::FileIO, "Failed to load cube texture from file");
 
 		// DDS Infomation logs
 		Utils::log_info(std::format("DDS Texture Info:"));

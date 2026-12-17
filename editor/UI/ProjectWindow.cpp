@@ -560,7 +560,7 @@ namespace Editor::UI
                         catch (const std::exception& e)
                         {
                             Engine::Utils::log_error(Engine::Utils::make_error(
-                                Engine::Utils::ErrorType::FileI0,
+                                Engine::Utils::ErrorType::FileIO,
                                 std::format("Failed to import file: {}", e.what())
                             ));
                         }
@@ -597,7 +597,7 @@ namespace Editor::UI
         catch (const std::exception& e)
         {
             Engine::Utils::log_error(Engine::Utils::make_error(
-                Engine::Utils::ErrorType::FileI0,
+                Engine::Utils::ErrorType::FileIO,
                 std::format("Failed to create folder: {}", e.what())
             ));
         }

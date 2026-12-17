@@ -23,7 +23,7 @@ namespace Engine::Utils
         SwapChainCreation,//スワップチェイン作成エラー
         ResourceCreation, // リソース作成エラー
         ShaderCompilation, // シェーダーコンパイルエラー
-        FileI0, // ファイルIO エラー
+        FileIO, // ファイルIO エラー
         Unknown // 不明なエラー
     };
 

@@ -40,7 +40,7 @@ Shader::loadFromCSO(const std::string &csoFilePath, ShaderType type) {
   std::ifstream file(csoFilePath, std::ios::binary | std::ios::ate);
   if (!file.is_open()) {
     return std::unexpected(Utils::make_error(
-        Utils::ErrorType::FileI0,
+        Utils::ErrorType::FileIO,
         std::format("Cannot open CSO file: {}", csoFilePath)));
   }
 
@@ -58,7 +58,7 @@ Shader::loadFromCSO(const std::string &csoFilePath, ShaderType type) {
 
   if (!file.read(static_cast<char *>(blob->GetBufferPointer()), size)) {
     return std::unexpected(Utils::make_error(
-        Utils::ErrorType::FileI0,
+        Utils::ErrorType::FileIO,
         std::format("Failed to read CSO file: {}", csoFilePath)));
   }
 
@@ -307,7 +307,7 @@ Utils::Result<std::string> readShaderFile(const std::string &filePath) {
   std::ifstream file(filePath, std::ios::binary);
   if (!file.is_open()) {
     return std::unexpected(Utils::make_error(
-        Utils::ErrorType::FileI0,
+        Utils::ErrorType::FileIO,
         std::format("Cannot open shader file: {}", filePath)));
   }
 

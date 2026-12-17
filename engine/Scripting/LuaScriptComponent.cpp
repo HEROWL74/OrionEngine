@@ -162,7 +162,7 @@ namespace Engine::Scripting {
                 try { m_onStart(currentObj); }
                 catch (const sol::error& e)
                 {
-                    Utils::log_error(Utils::make_error(Utils::ErrorType::FileI0,
+                    Utils::log_error(Utils::make_error(Utils::ErrorType::FileIO,
                         std::format("Lua error in onStart: {}", e.what())));
                     m_onStart = sol::lua_nil;
                     succeeded = false;
@@ -224,7 +224,7 @@ namespace Engine::Scripting {
         try { m_onUpdate(currentObj, deltaTime); }
         catch (const sol::error& e)
         {
-            Utils::log_error(Utils::make_error(Utils::ErrorType::FileI0,
+            Utils::log_error(Utils::make_error(Utils::ErrorType::FileIO,
                 std::format("Lua error in onUpdate: {}", e.what())));
             m_onUpdate = sol::lua_nil;
             succeeded = false;

@@ -340,7 +340,6 @@ Engine::Utils::VoidResult EditorApp::initD3D() {
         &m_textureManager, defaultScenePath);
     if (loadResult) {
       m_currentScenePath = defaultScenePath.string();
-      Utils::log_info("Default scene loaded: " + m_currentScenePath);
     } else {
       m_currentScenePath = defaultScenePath.string();
       Utils::log_warning(
@@ -361,7 +360,7 @@ Engine::Utils::VoidResult EditorApp::initD3D() {
   m_playModeController.initialize(&m_scene);
   m_playModeController.setSceneLoadContext(
       &m_device, m_shaderManager.get(), &m_materialManager, &m_textureManager,
-      m_currentScenePath);
+      m_currentScenePath.string());
 
   // ============================================================
   // ProjectWindow
@@ -852,6 +851,7 @@ void EditorApp::render() {
   if (firstFrame) {
     Utils::log_info(std::format(
         "First render - EditorCamera: ({:.2f}, {:.2f}, {:.2f})",
+        
         m_editorCamera.getPosition().x, m_editorCamera.getPosition().y,
         m_editorCamera.getPosition().z));
     firstFrame = false;
@@ -919,6 +919,8 @@ void EditorApp::render() {
         saveScene();
       if (ImGui::MenuItem("Save Scene As...", "Ctrl+Shift+S"))
         saveSceneAs();
+      if (ImGui::MenuItem("Export to USD File"))
+        createNewUSDFile();
       ImGui::Separator();
       if (ImGui::MenuItem("Exit", "Alt+F4"))
         PostQuitMessage(0);
@@ -946,7 +948,6 @@ void EditorApp::render() {
 
       ImGui::EndMenu();
     }
-
     ImGui::EndMainMenuBar();
   }
 
@@ -1628,21 +1629,14 @@ void EditorApp::createNewScene() {
 
   // デフォルトシーンパスも ProjectSettings から
   auto &settings = Engine::Core::ProjectSettings::get();
-  m_currentScenePath =
-      (settings.getAssetRootPath() / "scenes/untitled.scene").string();
-  std::replace(m_currentScenePath.begin(), m_currentScenePath.end(), '\\', '/');
-
-  Utils::log_info("New scene created: " + m_currentScenePath);
+  m_currentScenePath = settings.getAssetRootPath() / "scenes/untitled.ousd";
 }
 
 void EditorApp::saveScene() {
   // m_currentScenePathが空ならデフォルトパスを設定
   if (m_currentScenePath.empty()) {
     auto &settings = Engine::Core::ProjectSettings::get();
-    m_currentScenePath =
-        (settings.getAssetRootPath() / "scenes/default.scene").string();
-    std::replace(m_currentScenePath.begin(), m_currentScenePath.end(), '\\',
-                 '/');
+    m_currentScenePath = settings.getAssetRootPath() / "scenes/default.ousd";
   }
 
   std::filesystem::path scenePath(m_currentScenePath);
@@ -1672,11 +1666,7 @@ void EditorApp::saveSceneAs() {
 
   auto &settings = Engine::Core::ProjectSettings::get();
   static int sceneCounter = 1;
-  m_currentScenePath = (settings.getAssetRootPath() /
-                        std::format("scenes/scene_{}.scene", sceneCounter++))
-                           .string();
-  std::replace(m_currentScenePath.begin(), m_currentScenePath.end(), '\\', '/');
-
+  m_currentScenePath =    settings.getAssetRootPath() /    std::format("scenes/scene_{}.ousd", sceneCounter++);
   saveScene();
 }
 
@@ -1714,7 +1704,7 @@ void EditorApp::openScene() {
       &m_textureManager, filepath);
 
   if (result) {
-    m_currentScenePath = filepath;
+    m_currentScenePath.string() = filepath;
     Utils::log_info(std::format("Scene loaded successfully. Object count: {}",
                                 m_scene.getGameObjects().size()));
 
@@ -1738,4 +1728,18 @@ void EditorApp::openScene() {
   }
 }
 
+void EditorApp::createNewUSDFile()
+{
+  std::filesystem::path basePath = m_currentScenePath;
+  if (basePath.empty())
+  {
+    auto& settings = Engine::Core::ProjectSettings::get();
+    basePath = settings.getAssetRootPath() / "scenes/untitled.ousd";
+  }
+  
+  if (!m_usdExport->exportSceneGeometry(m_scene, basePath))
+  {
+    Engine::Utils::log_warning("USD Export finished with errors");
+  }
+}
 } // namespace Editor

@@ -93,7 +93,7 @@ namespace Engine::Audio
 		if (result != MA_SUCCESS)
 		{
 			return std::unexpected(Utils::make_error(
-				Utils::ErrorType::FileI0,
+				Utils::ErrorType::FileIO,
 				std::format("Failed to load audio file: {} (resolved: {})", filePath, resolvedPath)
 			));
 		}

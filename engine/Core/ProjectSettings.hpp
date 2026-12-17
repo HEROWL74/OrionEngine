@@ -96,7 +96,7 @@ namespace Engine::Core
 		// デフォルト値
 		std::string m_projectName = "__PROJECT_NAME__";
 		std::string m_engineVersion = "0.0.0";
-		std::string m_defaultScene = "Assets/scenes/default.scene";
+		std::string m_defaultScene = "Assets/scenes/default.ousd";
 		std::string  m_assetRoot = "Assets";
 		std::string  m_projectType = "3D";
 		WindowConfig m_window{};

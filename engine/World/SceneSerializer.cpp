@@ -21,7 +21,7 @@ SceneSerializer::saveScene(const Scene &scene,
     std::ofstream file(filepath);
     if (!file.is_open()) {
       return std::unexpected(Utils::make_error(
-          Utils::ErrorType::FileI0,
+          Utils::ErrorType::FileIO,
           "Failed to open file for writing: " + filepath.string()));
     }
 
@@ -49,7 +49,7 @@ SceneSerializer::loadScene(Scene &scene, Renderer::Device *device,
     std::ifstream file(filePath);
     if (!file.is_open()) {
       return std::unexpected(Utils::make_error(
-          Utils::ErrorType::FileI0,
+          Utils::ErrorType::FileIO,
           "Failed to open file for reading: " + filePath.string()));
     }
 

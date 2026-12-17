@@ -56,6 +56,7 @@
 #include "../engine/UI/UIComponent.hpp"
 #include "../renderer/UITextRenderer.hpp"
 #include "../engine/World/ActiveScene.hpp"
+#include "Usd/UsdExport.hpp"
 
 using Microsoft::WRL::ComPtr;
 
@@ -113,8 +114,10 @@ namespace Editor
 
         // Serializer
         Engine::World::SceneSerializer m_sceneSerializer;
-        std::string m_currentScenePath = "";
-
+        std::filesystem::path m_currentScenePath = "";
+        
+        // USD
+        std::unique_ptr<Usd::UsdExport> m_usdExport;
         // スワップチェーン関係
         ComPtr<ID3D12CommandQueue>   m_commandQueue;
         ComPtr<IDXGISwapChain3>      m_swapChain;
@@ -220,6 +223,9 @@ namespace Editor
         void saveScene();
         void saveSceneAs();
         void openScene();
+        
+        // USD 関連
+        void createNewUSDFile();
 
         // Layout
         void setupFixedLayout();

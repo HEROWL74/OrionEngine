@@ -17,7 +17,7 @@ namespace Renderer
     //=========================================================================
 
     Utils::Result<std::shared_ptr<Texture>> Texture::createFromFile(
-        Device* device,
+        Device* device, 
         const std::string& filePath,
         bool generateMips,
         bool sRGB)
@@ -322,7 +322,7 @@ namespace Renderer
     {
         if (!std::filesystem::exists(filePath))
         {
-            return std::unexpected(Utils::make_error(Utils::ErrorType::FileI0,
+            return std::unexpected(Utils::make_error(Utils::ErrorType::FileIO,
                 std::format("Texture file not found: {}", filePath)));
         }
 
@@ -347,7 +347,7 @@ namespace Renderer
         }
         else
         {
-            return std::unexpected(Utils::make_error(Utils::ErrorType::FileI0,
+            return std::unexpected(Utils::make_error(Utils::ErrorType::FileIO,
                 std::format("Unsupported texture format: {}", extension)));
         }
     }
@@ -359,7 +359,7 @@ namespace Renderer
 
         if (!data)
         {
-            return std::unexpected(Utils::make_error(Utils::ErrorType::FileI0,
+            return std::unexpected(Utils::make_error(Utils::ErrorType::FileIO,
                 std::format("Failed to load PNG: {}", stbi_failure_reason())));
         }
 
@@ -387,7 +387,7 @@ namespace Renderer
 
         if (!data)
         {
-            return std::unexpected(Utils::make_error(Utils::ErrorType::FileI0,
+            return std::unexpected(Utils::make_error(Utils::ErrorType::FileIO,
                 std::format("Failed to load JPEG: {}", stbi_failure_reason())));
         }
 
@@ -411,7 +411,7 @@ namespace Renderer
     Utils::Result<ImageData> TextureLoader::loadDDS(const std::string& filePath)
     {
         //DDSはまだ簡易（エラーを返すだけ）
-        return std::unexpected(Utils::make_error(Utils::ErrorType::FileI0, "DDS format not implemented yet"));
+        return std::unexpected(Utils::make_error(Utils::ErrorType::FileIO, "DDS format not implemented yet"));
     }
 
     Utils::Result<ImageData> TextureLoader::loadTGA(const std::string& filePath)
@@ -421,7 +421,7 @@ namespace Renderer
 
         if (!data)
         {
-            return std::unexpected(Utils::make_error(Utils::ErrorType::FileI0,
+            return std::unexpected(Utils::make_error(Utils::ErrorType::FileIO,
                 std::format("Failed to load TGA: {}", stbi_failure_reason())));
         }
 
